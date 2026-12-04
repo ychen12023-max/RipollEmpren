@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RipollEmprèn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf7ff;--surface:#ffffff;--ink:#2b2340;--muted:#6d6585;
+  --lav:#b9a7e8;--peach:#ffc9b5;--mint:#bfe8d6;--rose:#f7b7cf;
+  --accent:#7a5fd0;--accent-ink:#ffffff;--line:#e6dcf5;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#171329;--surface:#221c3a;--ink:#f3eefc;--muted:#b3a9d1;
+  --lav:#6f5bb5;--peach:#9a5f52;--mint:#3f7a66;--rose:#9b4f72;
+  --accent:#c9b8ff;--accent-ink:#171329;--line:#352d58;}}
+:root[data-theme="dark"]{
+  --bg:#171329;--surface:#221c3a;--ink:#f3eefc;--muted:#b3a9d1;
+  --lav:#6f5bb5;--peach:#9a5f52;--mint:#3f7a66;--rose:#9b4f72;
+  --accent:#c9b8ff;--accent-ink:#171329;--line:#352d58;}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font:800 22px "Bricolage Grotesque",sans-serif;text-decoration:none}
+nav a{margin-left:20px;text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hero{position:relative;padding:48px 0 70px}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);z-index:0}
+.b1{width:300px;height:300px;background:var(--lav);right:-60px;top:0;opacity:.7}
+.b2{width:200px;height:200px;background:var(--peach);right:180px;top:200px;opacity:.8}
+.b3{width:140px;height:140px;background:var(--mint);left:-40px;bottom:10px;opacity:.8}
+.hero .in{position:relative;z-index:1;max-width:640px}
+.hero h1{font-size:clamp(44px,9vw,92px);font-weight:800;letter-spacing:-.03em}
+.hero p{font-size:20px;color:var(--muted);max-width:30em;margin:22px 0 30px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:13px 26px;font:700 16px "DM Sans",sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);margin-left:8px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+section{padding:54px 0}
+h2{font-size:clamp(30px,5vw,44px);font-weight:700;letter-spacing:-.02em;margin-bottom:10px}
+.lead{color:var(--muted);max-width:36em;margin:0 0 30px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tab{border:0;border-radius:999px;padding:11px 22px;font:700 16px "DM Sans",sans-serif;cursor:pointer;color:var(--ink);background:var(--surface);border:2px solid var(--line)}
+.tab[aria-selected="true"]{border-color:transparent;color:#2b2340}
+.tab[data-k="queixes"][aria-selected="true"]{background:var(--rose)}
+.tab[data-k="millores"][aria-selected="true"]{background:var(--mint)}
+.tab[data-k="cancons"][aria-selected="true"]{background:var(--peach)}
+:root[data-theme="dark"] .tab[aria-selected="true"],
+@media (prefers-color-scheme:dark){}
+.panel{display:none;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.panel.on{display:grid}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:28px;padding:26px}
+.panel[data-k="queixes"] .card.f{border-color:var(--rose)}
+.panel[data-k="millores"] .card.f{border-color:var(--mint)}
+.panel[data-k="cancons"] .card.f{border-color:var(--peach)}
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+label:first-child{margin-top:0}
+input[type=text],textarea,select{width:100%;border:2px solid var(--line);border-radius:16px;padding:11px 14px;font:inherit;background:var(--bg);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500;margin:16px 0}
+.chk input{width:20px;height:20px;accent-color:var(--accent)}
+.msg{min-height:24px;margin-top:12px;font-weight:700;color:var(--accent)}
+.list{display:grid;gap:12px}
+.item{background:var(--bg);border-radius:18px;padding:14px 16px;border:2px solid var(--line)}
+.item small{color:var(--muted);display:block}
+.item b{font-family:"Bricolage Grotesque",sans-serif;font-size:18px}
+.empty{color:var(--muted);padding:14px 4px}
+.song{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.vote{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font:700 14px "DM Sans",sans-serif;cursor:pointer;white-space:nowrap}
+.vote[aria-pressed="true"]{background:var(--peach);border-color:transparent;color:#2b2340}
+.about{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.person{border-radius:28px;padding:28px}
+.person.a{background:var(--lav)}.person.b{background:var(--rose)}
+.person h3{font-size:26px;color:#2b2340}.person p{margin:6px 0 0;color:#3d3358}
+footer{padding:36px 0 46px;color:var(--muted);text-align:center;border-top:2px solid var(--line)}
+header.top{flex-wrap:wrap;gap:10px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:42px;height:42px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{border-radius:28px;padding:24px;color:#2b2340}
+.svc.r{background:var(--rose)}.svc.m{background:var(--mint)}.svc.p{background:var(--peach)}
+.svc svg{width:52px;height:52px;margin-bottom:12px}
+.svc h3{font-size:22px}.svc p{margin:8px 0 0;color:#3d3358;font-size:16px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.value{display:grid;gap:12px;margin:0 0 34px;padding:0;list-style:none}
+.value li{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:14px 18px}
+.value b{font-family:"Bricolage Grotesque",sans-serif;font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:500}
+.opt{display:block;width:100%;text-align:left;position:relative;overflow:hidden;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);padding:11px 14px;font:500 16px "DM Sans",sans-serif;cursor:pointer;margin-bottom:10px}
+.opt i{position:absolute;left:0;top:0;bottom:0;background:var(--lav);opacity:.5}
+.opt span{position:relative}
+.ci p{margin:0 0 10px}
+@media (max-width:760px){.cards3,.split{grid-template-columns:1fr}
+  .panel.on{grid-template-columns:1fr}.about{grid-template-columns:1fr}
+  nav a{margin-left:12px;font-size:15px}.b2{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#inici" aria-label="RipollEmprèn, inici"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="var(--lav)"/><path d="M12 14h24a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H24l-7 6v-6h-5a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z" fill="#fff"/><path d="M24 29v-8m0 0c0-4 3-6 7-6-.2 4-2.600 6-7 6zm0 2c0-3-2.200-4.500-5-4.500.2 3 2 4.500 5 4.500z" fill="none" stroke="#7a5fd0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>RipollEmprèn</a>
+    <nav aria-label="Menú principal"><a href="#idea">La idea</a><a href="#serveis">Bústies</a><a href="#novetats">Novetats</a><a href="#qui">Qui som</a></nav>
+  </header>
+
+  <main id="inici">
+    <div class="hero">
+      <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+      <div class="in">
+        <h1>Escoltem, proposem, emprenem.</h1>
+        <p>RipollEmprèn és la web de l’alumnat de l’institut: explica què no funciona, proposa què es pot millorar i comparteix la música en català que no pot faltar a la teva llista.</p>
+        <a class="btn" href="#serveis">Obre una bústia</a><a class="btn ghost" href="#qui">Qui som</a>
+      </div>
+    </div>
+
+    <section id="idea">
+      <h2>La nostra idea</h2>
+      <p class="lead">Moltes idees es perden a l’institut perquè no hi ha un lloc fàcil on dir-les. RipollEmprèn és aquest lloc: fet per alumnes, perquè la veu de tothom arribi i es vegi què se’n fa.</p>
+      <ul class="value">
+        <li><b>Ràpid i anònim.</b> Dos minuts des del mòbil i, si vols, sense dir el teu nom.</li>
+        <li><b>Amb resposta.</b> A Novetats expliquem què hem fet amb cada queixa i cada proposta.</li>
+        <li><b>Amb la nostra cultura.</b> Una llista de música en català feta entre tots.</li>
+      </ul>
+      <h3 style="margin-bottom:16px">Què oferim</h3>
+      <div class="cards3">
+        <div class="svc r"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="6" y="14" width="40" height="26" rx="6" fill="#fff"/><path d="M8 18l18 13 18-13" fill="none" stroke="#2b2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Bústia de queixes</h3><p>Diu-nos què no va bé, amb o sense nom, i ho portem a qui ho pot resoldre.</p></div>
+        <div class="svc m"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="22" r="13" fill="#fff"/><path d="M20 38h12M22 44h8" stroke="#2b2340" stroke-width="3" stroke-linecap="round"/><path d="M26 14v10m-4-4l4 4 4-4" fill="none" stroke="#2b2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Bústia de millores</h3><p>Una idea per canviar l’institut? Proposa-la i la valorem en equip.</p></div>
+        <div class="svc p"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="18" cy="38" r="7" fill="#fff"/><circle cx="38" cy="34" r="7" fill="#fff"/><path d="M25 38V12l20-4v26" fill="none" stroke="#2b2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Cançons en català</h3><p>Recomana i vota els temes que volem escoltar. La llista és de tots.</p></div>
+      </div>
+      <h3 style="margin:36px 0 0">A qui ens adrecem</h3>
+      <div class="chips"><span class="chip">Alumnat d’ESO</span><span class="chip">Batxillerat</span><span class="chip">Cicles formatius</span><span class="chip">Delegats i delegades</span></div>
+    </section>
+
+    <section id="serveis">
+      <h2>Tres bústies, una comunitat</h2>
+      <p class="lead">Tria què vols fer. Pots enviar-ho de manera anònima si ho prefereixes.</p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" data-k="queixes" aria-selected="true">Bústia de queixes</button>
+        <button class="tab" role="tab" data-k="millores" aria-selected="false">Bústia de millores</button>
+        <button class="tab" role="tab" data-k="cancons" aria-selected="false">Cançons en català</button>
+      </div>
+
+      <div class="panel on" data-k="queixes">
+        <div class="card f">
+          <form data-form="queixes">
+            <label for="q-tema">Sobre què és la queixa?</label>
+            <select id="q-tema"><option>Aules i material</option><option>Horaris</option><option>Convivència</option><option>Patis i espais comuns</option><option>Altres</option></select>
+            <label for="q-text">Explica-ho amb detall</label>
+            <textarea id="q-text" required placeholder="Què ha passat? Quan i on?"></textarea>
+            <label class="chk"><input type="checkbox" id="q-anon" checked> Enviar de manera anònima</label>
+            <label for="q-nom" style="margin-top:0">Nom (opcional)</label>
+            <input type="text" id="q-nom" placeholder="Només si no és anònim">
+            <button class="btn" type="submit">Envia la queixa</button>
+            <div class="msg" role="status"></div>
+          </form>
+        </div>
+        <div><h3 style="margin-bottom:12px">Queixes enviades</h3><div class="list" data-list="queixes"></div></div>
+      </div>
+
+      <div class="panel" data-k="millores">
+        <div class="card f">
+          <form data-form="millores">
+            <label for="m-tit">Títol de la teva idea</label>
+            <input type="text" id="m-tit" required placeholder="Ex.: Més endolls a la biblioteca">
+            <label for="m-cat">Categoria</label>
+            <select id="m-cat"><option>Instal·lacions</option><option>Activitats</option><option>Tecnologia</option><option>Sostenibilitat</option><option>Altres</option></select>
+            <label for="m-text">Com ho imagines?</label>
+            <textarea id="m-text" required placeholder="Descriu la proposta i com ajudaria."></textarea>
+            <button class="btn" type="submit">Envia la millora</button>
+            <div class="msg" role="status"></div>
+          </form>
+        </div>
+        <div><h3 style="margin-bottom:12px">Idees de millora</h3><div class="list" data-list="millores"></div></div>
+      </div>
+
+      <div class="panel" data-k="cancons">
+        <div class="card f">
+          <form data-form="cancons">
+            <label for="c-tit">Títol de la cançó</label>
+            <input type="text" id="c-tit" required placeholder="Ex.: Tardor">
+            <label for="c-art">Artista o grup</label>
+            <input type="text" id="c-art" required placeholder="Ex.: Mushkaa">
+            <label for="c-per">Per què la recomanes?</label>
+            <textarea id="c-per" placeholder="Una frase és suficient."></textarea>
+            <button class="btn" type="submit">Recomana la cançó</button>
+            <div class="msg" role="status"></div>
+          </form>
+        </div>
+        <div><h3 style="margin-bottom:12px">La llista de l’institut</h3><div class="list" data-list="cancons"></div></div>
+      </div>
+    </section>
+
+    <section id="novetats">
+      <h2>Novetats</h2>
+      <p class="lead">Aquí expliquem què fem amb el que ens envieu i què ve ara.</p>
+      <div class="split">
+        <div class="list">
+          <div class="item"><b>Obrim les bústies</b><small>Desembre 2026</small>Ja pots enviar queixes, millores i cançons.</div>
+          <div class="item"><b>Llista col·lectiva de cançons</b><small>Properament</small>Triarem les més votades per proposar-les a l’institut.</div>
+          <div class="item"><b>Primer balanç</b><small>Properament</small>Publicarem quines queixes i millores s’han atès.</div>
+        </div>
+        <div class="card"><h3 style="margin-bottom:8px">Pregunta de la setmana</h3><p style="margin:0 0 14px">Quin servei nou t’agradaria que afegíssim?</p><div id="poll"></div></div>
+      </div>
+    </section>
+
+    <section id="qui">
+      <h2>Qui som</h2>
+      <p class="lead">RipollEmprèn és un projecte fet per alumnes, per fer que l’institut escolti millor.</p>
+      <div class="about">
+        <div class="person a"><h3>Yahan Chen</h3><p>Cocreadora del projecte</p><p style="overflow-wrap:anywhere"><a href="mailto:ychen1_2023@inslluiscompanys.cat">ychen1_2023@inslluiscompanys.cat</a></p></div>
+        <div class="person b"><h3>Mattias Fayad</h3><p>Cocreador del projecte</p><p style="overflow-wrap:anywhere"><a href="mailto:mfayad_2023@inslluiscompanys.cat">mfayad_2023@inslluiscompanys.cat</a></p></div>
+      </div>
+    </section>
+  </main>
+</div>
+<footer>RipollEmprèn · Un projecte de Yahan Chen i Mattias Fayad</footer>
+
+<script>
+(function(){
+  var seed={
+    queixes:[],
+    millores:[{t:"Més endolls a la biblioteca",c:"Instal·lacions",d:"Per poder carregar els ordinadors mentre estudiem."}],
+    cancons:[
+      {t:"Jo mai mai",a:"Txarango",v:0},{t:"Aquí no hi ha qui visqui",a:"Oques Grasses",v:0},
+      {t:"Cançó d’amor",a:"Manel",v:0},{t:"Tardor",a:"Mushkaa",v:0}]
+  };
+  var mem={},K="ripollempren-v1";
+  function load(){
+    try{var r=localStorage.getItem(K);if(r){mem=JSON.parse(r);return}}catch(e){}
+    mem=JSON.parse(JSON.stringify(seed));
+  }
+  function save(){try{localStorage.setItem(K,JSON.stringify(mem))}catch(e){}}
+  function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+  function render(){
+    var q=document.querySelector('[data-list="queixes"]');
+    q.innerHTML=mem.queixes.length?mem.queixes.map(function(x){return '<div class="item"><b>'+esc(x.tema)+'</b><small>'+esc(x.who)+'</small>'+esc(x.d)+'</div>'}).join(""):'<div class="empty">Encara no hi ha cap queixa. Pots ser la primera persona a escriure.</div>';
+    var m=document.querySelector('[data-list="millores"]');
+    m.innerHTML=mem.millores.length?mem.millores.map(function(x){return '<div class="item"><b>'+esc(x.t)+'</b><small>'+esc(x.c)+'</small>'+esc(x.d)+'</div>'}).join(""):'<div class="empty">Encara no hi ha idees.</div>';
+    var c=document.querySelector('[data-list="cancons"]');
+    var s=mem.cancons.slice().sort(function(a,b){return b.v-a.v});
+    c.innerHTML=s.map(function(x){var i=mem.cancons.indexOf(x);return '<div class="item song"><div><b>'+esc(x.t)+'</b><small>'+esc(x.a)+(x.d?' — '+esc(x.d):'')+'</small></div><button class="vote" data-i="'+i+'" aria-pressed="'+(x.m?'true':'false')+'">♥ '+x.v+'</button></div>'}).join("");
+  }
+  var POLL=["Concursos i jocs","Intercanvi de llibres i roba","Playlist col·lectiva del pati"];
+  function pollRender(){
+    if(!mem.poll)mem.poll={v:[0,0,0],my:-1};
+    var tot=mem.poll.v.reduce(function(a,b){return a+b},0),h="";
+    POLL.forEach(function(o,i){var p=tot?Math.round(mem.poll.v[i]*100/tot):0;
+      h+='<button class="opt" data-o="'+i+'"><i style="width:'+p+'%"></i><span>'+(mem.poll.my===i?'✓ ':'')+o+' · '+p+'%</span></button>'});
+    document.getElementById("poll").innerHTML=h;
+  }
+  load();render();pollRender();
+  document.addEventListener("click",function(e){
+    var o=e.target.closest(".opt");
+    if(o){var i=+o.dataset.o,p=mem.poll;if(p.my>-1)p.v[p.my]--;if(p.my===i){p.my=-1}else{p.v[i]++;p.my=i}save();pollRender();return}
+    var v=e.target.closest(".vote");
+    if(v){var s=mem.cancons[+v.dataset.i];s.m=!s.m;s.v+=s.m?1:-1;save();render();return}
+    var t=e.target.closest(".tab");
+    if(t){
+      document.querySelectorAll(".tab").forEach(function(b){b.setAttribute("aria-selected",b===t?"true":"false")});
+      document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("on",p.dataset.k===t.dataset.k)});
+    }
+  });
+  document.querySelectorAll("form").forEach(function(f){
+    f.addEventListener("submit",function(e){
+      e.preventDefault();var k=f.dataset.form;
+      function g(id){return document.getElementById(id).value.trim()}
+      if(k==="queixes"){
+        var anon=document.getElementById("q-anon").checked,nom=g("q-nom");
+        mem.queixes.unshift({tema:g("q-tema"),d:g("q-text"),who:(anon||!nom)?"Anònim":nom});
+      }else if(k==="millores"){
+        mem.millores.unshift({t:g("m-tit"),c:g("m-cat"),d:g("m-text")});
+      }else{
+        mem.cancons.push({t:g("c-tit"),a:g("c-art"),d:g("c-per"),v:0});
+      }
+      save();render();f.reset();
+      var msg=f.querySelector(".msg");msg.textContent="Gràcies! S’ha enviat correctament.";
+      setTimeout(function(){msg.textContent=""},3500);
+    });
+  });
+})();
+</script>
+</body>
+</html>
